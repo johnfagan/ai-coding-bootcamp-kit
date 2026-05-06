@@ -1,0 +1,29 @@
+# Instance-specific config (created during setup)
+config.yml
+
+# Rendered files (generated from the .template.md templates during setup)
+briefing/competition-brief.md
+judging/phase1-judge-prompt.md
+
+# Cloned participant repos — never check in
+repos/*
+!repos/.gitkeep
+
+# Per-participant scorecards — never check in (contain individual feedback)
+submissions/*
+!submissions/.gitkeep
+
+# Final rankings, snapshots, etc. — never check in
+results/*
+!results/.gitkeep
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Asciinema recordings (if any end up here by accident)
+*.cast

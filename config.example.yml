@@ -1,0 +1,113 @@
+# AI Coding Bootcamp Kit — Configuration
+#
+# Copy this file to `config.yml` and edit the values. Or open this folder in
+# Cowork / Claude Code and ask Claude to "set up the bootcamp" — it'll walk
+# you through the questions interactively and write config.yml for you.
+#
+# Once config.yml exists, Claude will use these values to render the
+# templated files (competition-brief.md, phase1-judge-prompt.md) and act as
+# your day-by-day playbook.
+
+# ----------------------------------------------------------------------------
+# Identity
+#
+# `program_name` is the participant-facing name. The kit itself is an "AI
+# Coding Bootcamp Kit", but the programme you run is presented to your team
+# as a competition — that framing motivates participation. You can rename
+# this to whatever suits your team.
+# ----------------------------------------------------------------------------
+program_name: "AI Native Coding Competition"
+org_name: "Acme Corp"
+organiser_name: "Jane Doe"
+comms_channel: "#ai-bootcamp on Slack"   # where participants ask questions
+
+# ----------------------------------------------------------------------------
+# Dates & timing
+# ----------------------------------------------------------------------------
+timezone: "GMT"
+dates:
+  start: "Mon 1 Jun 2026"          # build week starts
+  tip_day: "Fri 5 Jun 2026"        # mid-week feedback day
+  phase1_deadline: "Mon 8 Jun 2026"      # Phase 1 deadline + Phase 2 spec drops
+  phase2_deadline: "Tue 9 Jun 2026 09:00" # asciinema + feature branch must be pushed by
+
+# ----------------------------------------------------------------------------
+# Participants
+#
+# Each entry is one developer in the competition.
+# - name:       Full name (used in briefing & scorecards)
+# - repo_url:   The git URL for their repo (used to clone into repos/)
+# - repo_folder: The local folder name when cloned (default: derived from repo_url)
+# - notes:      Anything contextual (e.g., "on holiday Wed-Thu", "junior dev")
+# ----------------------------------------------------------------------------
+participants:
+  - name: "Alex Smith"
+    repo_url: "https://github.com/acme-corp/alex.smith-hack"
+    repo_folder: "alex.smith-hack"
+    notes: ""
+  - name: "Beth Jones"
+    repo_url: "https://github.com/acme-corp/beth.jones-hack"
+    repo_folder: "beth.jones-hack"
+    notes: ""
+  - name: "Carlos Rivera"
+    repo_url: "https://github.com/acme-corp/carlos.rivera-hack"
+    repo_folder: "carlos.rivera-hack"
+    notes: ""
+
+# ----------------------------------------------------------------------------
+# Ranking & prizes
+# ----------------------------------------------------------------------------
+ranking:
+  # How rankings will be published.
+  # Options:
+  #   - top_3_only        : recommended. Only top 3 are public. Each participant
+  #                         gets their own scorecard privately. Protects lower
+  #                         scorers from being publicly ranked at the bottom.
+  #   - full_leaderboard  : publish the whole table.
+  #   - per_dimension     : alongside the leaderboard, call out winners on
+  #                         specific dimensions (best CLAUDE.md, best test
+  #                         setup, fastest build, most efficient API spend).
+  # You can combine, e.g., [top_3_only, per_dimension].
+  style:
+    - top_3_only
+    - per_dimension
+
+prizes:
+  enabled: false      # set true if you're awarding prizes
+  # If enabled, fill these in:
+  currency: "GBP"
+  positions:
+    1: 0
+    2: 0
+    3: 0
+
+# ----------------------------------------------------------------------------
+# Phase 2 cost tracking
+#
+# If true, you'll issue fresh API keys to participants for Phase 2 so cost-
+# to-build can be measured. Cost-to-build counts for 4 of 30 Phase 2 points.
+#
+# If false, the cost-to-build dimension is dropped and the 4 points are
+# redistributed across Workflow Efficiency (+2) and Environment Effectiveness
+# (+2). The kit will update rubric.md automatically during setup if you
+# choose this option.
+# ----------------------------------------------------------------------------
+phase2_cost_tracking: true
+
+# ----------------------------------------------------------------------------
+# Tech stack
+#
+# Default is "any" — participants choose what they're comfortable with. You
+# can constrain (e.g., "TypeScript only", "Python only") if it suits your
+# team's purpose better.
+# ----------------------------------------------------------------------------
+tech_stack_constraint: "any"
+
+# ----------------------------------------------------------------------------
+# Optional notes for the brief
+#
+# Any extra context you want to add to the briefing document (e.g., a link
+# to recommended training, a custom rule, etc.). Will be appended to the
+# brief's "Recommended Approach" section.
+# ----------------------------------------------------------------------------
+extra_brief_notes: ""
